@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tonos — Peluquería Jerez de la Frontera</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --dark: #1a1a1a;
+    --gold: #b8a07a;
+    --white: #ffffff;
+    --text-body: #3a3530;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-body);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    transition: background 0.3s, padding 0.3s;
+  }
+  nav.scrolled {
+    background: var(--cream);
+    padding: 0.8rem 4rem;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-logo { color: var(--dark); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--dark); }
+  .nav-links a:hover { color: var(--gold); }
+  .btn-reservar-nav {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    background: var(--white);
+    color: var(--dark) !important;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  nav.scrolled .btn-reservar-nav {
+    background: var(--dark);
+    color: var(--white) !important;
+  }
+  .btn-reservar-nav:hover { opacity: 0.85; }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 4rem 5rem;
+    background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover no-repeat;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.1) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+  }
+  .hero-location {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.8rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--white); }
+  .btn-secondary {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); color: var(--white); }
+  .scroll-label {
+    position: absolute;
+    bottom: 2rem;
+    right: 4rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    writing-mode: vertical-rl;
+    z-index: 1;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .section-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #7a6e65;
+    max-width: 400px;
+    margin-bottom: 3rem;
+  }
+
+  /* SERVICIOS */
+  #servicios { background: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+  .service-card {
+    padding: 2.5rem 2rem 2rem;
+    border-right: 1px solid rgba(0,0,0,0.1);
+  }
+  .service-card:last-child { border-right: none; }
+  .service-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    margin-bottom: 2rem;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 1rem;
+  }
+  .service-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #7a6e65;
+    margin-bottom: 1.5rem;
+  }
+  .service-divider {
+    height: 1px;
+    background: rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+  }
+  .service-price {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-body);
+  }
+
+  /* GALERIA */
+  #galeria { background: var(--cream); padding-top: 0; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .gallery-item {
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+
+  /* OPINIONES */
+  #opiniones { background: var(--cream); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+  .review-card {
+    padding: 2.5rem 2rem 2.5rem 0;
+    border-right: 1px solid rgba(0,0,0,0.1);
+    padding-right: 2rem;
+  }
+  .review-card:last-child { border-right: none; }
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .review-author {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9a8e85;
+  }
+
+  /* CONTACTO */
+  #contacto {
+    background: var(--dark);
+    color: var(--white);
+  }
+  #contacto .section-tag { color: var(--gold); }
+  #contacto .section-title { color: var(--white); }
+  #contacto .section-title em { color: var(--gold); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 3rem;
+  }
+  .contact-info p {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  .contact-info p:first-child { margin-top: 0; }
+  .contact-info span {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field {
+    width: 100%;
+    padding: 0.9rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-field::placeholder { color: rgba(255,255,255,0.3); }
+  .form-field:focus { border-bottom-color: var(--gold); }
+  textarea.form-field { resize: none; min-height: 100px; }
+  .btn-whatsapp {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.9rem 2.5rem;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .btn-whatsapp:hover { background: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 0 1.5rem 4rem; }
+    .scroll-label { display: none; }
+    .services-grid, .gallery-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .service-card { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .review-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 2rem 0; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">TONOS</a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="btn-reservar-nav">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-location">Jerez de la Frontera · Cádiz</p>
+    <h1 class="hero-title">Tonos</h1>
+    <p class="hero-subtitle">El arte del cabello. Cada visita, una transformación diseñada para ti.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary">Reservar cita</a>
+      <a href="#servicios" class="btn-secondary">Ver servicios</a>
+    </div>
+  </div>
+  <span class="scroll-label">Scroll</span>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <p class="section-tag">01 — Servicios</p>
+  <h2 class="section-title">Lo que hacemos<br><em>mejor</em></h2>
+  <p class="section-desc">Técnicas actuales con materiales de primera calidad. Resultados que hablan por sí solos.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Corte personalizado" class="service-img">
+      <h3 class="service-title">Corte <em>Personalizado</em></h3>
+      <p class="service-desc">Diseño de corte adaptado a tu rostro, estilo de vida y textura de cabello. Técnica precisa, resultado impecable.</p>
+      <div class="service-divider"></div>
+      <p class="service-price">Desde 25€</p>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Color y mechas" class="service-img">
+      <h3 class="service-title">Color <em>& Mechas</em></h3>
+      <p class="service-desc">Coloración artesanal, balayage, mechas y tratamientos de brillo. Colores que duran y respetan la fibra capilar.</p>
+      <div class="service-divider"></div>
+      <p class="service-price">Desde 60€</p>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80" alt="Peinado y styling" class="service-img">
+      <h3 class="service-title">Peinado <em>& Styling</em></h3>
+      <p class="service-desc">Desde el blow-dry perfecto hasta recogidos de ceremonia. Acabados profesionales para cada ocasión.</p>
+      <div class="service-divider"></div>
+      <p class="service-price">Desde 35€</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <p class="section-tag">02 — Galería</p>
+  <h2 class="section-title">Transformaciones</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80" alt="Transformación 1">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Transformación 2">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80" alt="Transformación 3">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Transformación 4">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80" alt="Transformación 5">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Transformación 6">
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section id="opiniones">
+  <p class="section-tag">03 — Opiniones</p>
+  <h2 class="section-title">Lo que dicen <em>de nosotros</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Salí del salón sintiéndome otra persona. El color es exactamente lo que soñaba y el trato fue exquisito de principio a fin.</p>
+      <p class="review-stars">★★★★★</p>
+      <p class="review-author">María G.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">El mejor corte que me han hecho nunca. Escucharon lo que quería y lo mejoraron. Un equipo con verdadero talento.</p>
+      <p class="review-stars">★★★★★</p>
+      <p class="review-author">Laura M.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Ambiente cuidado, profesionalidad absoluta y un resultado que dura semanas. Tonos se ha convertido en mi sitio de confianza.</p>
+      <p class="review-stars">★★★★★</p>
+      <p class="review-author">Ana R.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-tag">04 — Contacto</p>
+  <h2 class="section-title">Reserva tu <em>cita</em></h2>
+  <p class="section-desc" style="color: rgba(255,255,255,0.5);">Cuéntanos qué necesitas y te confirmamos por WhatsApp en minutos. También puedes pasarte a vernos.</p>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <p>Dirección</p>
+      <span>C. Escritor Antonio Quintero y Ramírez<br>11408 Jerez de la Frontera, Cádiz</span>
+      <p>Teléfono</p>
+      <span>856 05 58 82</span>
+      <p>Horario</p>
+      <span>Mar – Sáb · 9:00 – 20:00</span>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" class="form-field" placeholder="Nombre" id="nombre">
+        <input type="tel" class="form-field" placeholder="Teléfono" id="telefono">
+      </div>
+      <input type="text" class="form-field" placeholder="Servicio (corte, color, peinado...)" id="servicio">
+      <textarea class="form-field" placeholder="Mensaje (opcional)" id="mensaje" rows="4"></textarea>
+      <a href="#" class="btn-whatsapp" id="btnWhatsApp">Enviar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#hero" class="footer-logo">TONOS</a>
+  <p class="footer-copy">© 2026 Tonos · Jerez de la Frontera</p>
+  <ul class="footer-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  document.getElementById('btnWhatsApp').addEventListener('click', function(e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const servicio = document.getElementById('servicio').value.trim();
+    const mensaje = document.getElementById('mensaje').value.trim();
+    if (!nombre || !servicio) {
+      alert('Por favor rellena tu nombre y el servicio que quieres.');
+      return;
+    }
+    let texto = `Hola, me llamo ${nombre}`;
+    if (telefono) texto += ` (${telefono})`;
+    texto += ` y me gustaría reservar una cita para: ${servicio}`;
+    if (mensaje) texto += `. ${mensaje}`;
+    const url = `https://wa.me/34856055882?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+  });
+</script>
+</body>
+</html>
